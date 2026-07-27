@@ -1,0 +1,63 @@
+## Part 1: Creating a disk partition & Create a guest in domU
+
+Found the name of our volume group with the command : vgs
+
+<img width="367" height="83" alt="image" src="https://github.com/user-attachments/assets/61bc61f5-afcb-4d2b-84a3-dfd59ef1ca43" />
+
+
+Created a new volume for our guest with the command:
+ `sudo lvcreate -L 10G -n lab2_1_vol /dev/ubuntu-vg`
+
+<img width="520" height="32" alt="image" src="https://github.com/user-attachments/assets/b1487ea9-09eb-4715-a025-c237b1cf4554" />
+
+Confirmed it exists
+
+<img width="669" height="77" alt="image" src="https://github.com/user-attachments/assets/4b3fea22-499e-4bab-92a8-2affd9b48cf7" />
+
+Ran this command  ls -l /dev/ubuntu-vg/lab2_1_vol
+
+<img width="525" height="44" alt="image" src="https://github.com/user-attachments/assets/d9203d60-fbe1-4b7c-a758-6553d68ec088" />
+
+## Task 2 Get the Ubuntu installer kernel and initrd
+
+`Ran the command `ls -l ` and found vmlinuz and initrd.gz present
+
+<img alt="image" src="https://github.com/user-attachments/assets/961e8a3b-8ac2-4a68-9b1c-8a922b2f021f" />
+
+
+## 1.3 Write the installer configuration file
+ran the following: 
+```bash
+cd /etc/xen
+cp xlexample.pvlinux lab2_1vm.cfg
+```
+
+<img width="456" height="76" alt="image" src="https://github.com/user-attachments/assets/06481221-397a-4615-af1d-1f9382862c92" />
+
+Created /etc/xen/lab1 2-install.cfg for bytetrio
+
+<img width="603" height="742" alt="image" src="https://github.com/user-attachments/assets/1da42875-62fb-4bc5-bfbc-7b69d4e8532a" />
+
+Created /etc/xen/lab1 2-install.cfg for trio1
+
+<img width="578" height="749" alt="image" src="https://github.com/user-attachments/assets/fef21168-4ecf-4b09-a201-1b83908ca4ea" />
+
+## Task 4: Ran the installer as a guest domain
+Started the guest and attached to its console using the following command:
+`sudo xl create -c /etc/xen/lab2_1vm.cfg`
+
+Made trio1 username:Clone0
+Made bytetrio username:Clone1
+
+
+
+
+
+
+
+
+
+
+
+
+
