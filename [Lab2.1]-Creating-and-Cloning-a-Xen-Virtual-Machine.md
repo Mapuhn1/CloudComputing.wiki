@@ -65,8 +65,25 @@ Updated the configuration
 Task 6, how to get to the User:
 <img width="590" height="191" alt="image" src="https://github.com/user-attachments/assets/5fe8a152-9cc3-4d31-b096-3ed40b468dee" />
 
+Confirming its a healthy domain
+
+<img width="317" height="51" alt="image" src="https://github.com/user-attachments/assets/9f8d2a9b-b075-4ae6-83f3-b524fab5d73a" />
+
+`lsblk``
+
+<img width="308" height="85" alt="image" src="https://github.com/user-attachments/assets/f6408e58-70cc-4a62-9fc8-cc8b0fb4f3f6" />
+
+`lspci` : Was empty to show no emulated hardware 
 
 
+<img width="254" height="45" alt="image" src="https://github.com/user-attachments/assets/067c4144-8769-4d6f-96a4-bc98372a2149" />
+
+
+networking works, via the xenbr0 bridge
+
+<img width="733" height="311" alt="image" src="https://github.com/user-attachments/assets/92aae75c-5b02-4c63-927a-13ea05c2730b" />
+
+## Task 7: Update, then cleanly shut down the base guest
 
 
 
