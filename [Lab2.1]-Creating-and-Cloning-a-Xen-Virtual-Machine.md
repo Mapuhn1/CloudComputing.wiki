@@ -56,6 +56,9 @@ Updated the configuration
 
 <img width="933" height="485" alt="image" src="https://github.com/user-attachments/assets/6bc93aed-0fc0-43c2-bf3f-b3c635d041d6" />
 
+Updated Config
+<img width="938" height="482" alt="image" src="https://github.com/user-attachments/assets/e4fa907f-54a4-4147-b21e-1921beb8dbe9" />
+
 ## Task 6: Started it and logged in
 
 `sudo xl console lab2_1vm`
@@ -84,6 +87,8 @@ networking works, via the xenbr0 bridge
 <img width="733" height="311" alt="image" src="https://github.com/user-attachments/assets/92aae75c-5b02-4c63-927a-13ea05c2730b" />
 
 ## Task 7: Update, then cleanly shut down the base guest
+To exit the Users: type 'exit' to get to the logout screen. Hold ctrl and press ]
+
 
 
 
