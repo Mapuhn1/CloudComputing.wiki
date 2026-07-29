@@ -58,6 +58,8 @@ Updated the configuration
 
 ## Task 6: Started it and logged in
 
+`sudo xl console lab2_1vm`
+
 <img width="769" height="123" alt="image" src="https://github.com/user-attachments/assets/c02ef743-1f6a-4d61-8fad-848907d7947a" />
 
 
