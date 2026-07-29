@@ -47,7 +47,18 @@ Started the guest and attached to its console using the following command:
 `sudo xl create -c /etc/xen/lab2_1vm.cfg`
 
 Made trio1 username:Clone0
+
 Made bytetrio username:Clone1
+
+## Task 5: Write the real configuration file
+
+Updated the configuration 
+
+<img width="933" height="485" alt="image" src="https://github.com/user-attachments/assets/6bc93aed-0fc0-43c2-bf3f-b3c635d041d6" />
+
+## Task 6: Started it and logged in
+
+<img width="769" height="123" alt="image" src="https://github.com/user-attachments/assets/c02ef743-1f6a-4d61-8fad-848907d7947a" />
 
 
 
