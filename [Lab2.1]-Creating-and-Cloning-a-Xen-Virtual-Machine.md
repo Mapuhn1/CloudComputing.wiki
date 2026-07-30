@@ -145,3 +145,9 @@ Clone 2
 
 ## Task 12: Wrote a clone and launch script
 
+```bash
+
+```
+<img width="736" height="438" alt="image" src="https://github.com/user-attachments/assets/46f92567-d9a6-4f15-868b-f9632106479d" />
+<img width="750" height="464" alt="image" src="https://github.com/user-attachments/assets/53c5cb61-218d-4a8d-979c-b1da4bcb400e" />
+
