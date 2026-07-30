@@ -87,13 +87,61 @@ networking works, via the xenbr0 bridge
 <img width="733" height="311" alt="image" src="https://github.com/user-attachments/assets/92aae75c-5b02-4c63-927a-13ea05c2730b" />
 
 ## Task 7: Update, then cleanly shut down the base guest
+
 To exit the Users: type 'exit' to get to the logout screen. Hold ctrl and press ]
 
+Inside the guest apply updates
+<img width="500" height="178" alt="image" src="https://github.com/user-attachments/assets/289248ef-a753-41d7-bf7c-53a74d336e3f" />
+
+Logout of guest and shutdown lab2_1vm
+<img width="561" height="183" alt="image" src="https://github.com/user-attachments/assets/58ab95ee-a0e1-41da-a669-bb8792ed7ff3" />
 
 
+## Task 8: Snapshot the base volume twice
+Creating clones
+<img width="684" height="245" alt="image" src="https://github.com/user-attachments/assets/fd5bdf3b-cfc2-4920-aec8-9e380de28cd3" />
+<img width="673" height="250" alt="image" src="https://github.com/user-attachments/assets/94342c9d-b770-4079-a6c5-f5065c630da8" />
 
 
+## Task 9: Write per-clone config files
+Name, Memory, Disk, MAC
+<img width="937" height="491" alt="image" src="https://github.com/user-attachments/assets/07bfe446-81b7-4c2a-b54c-252e5c84c3f1" />
+<img width="933" height="509" alt="image" src="https://github.com/user-attachments/assets/7f46afd2-ba47-477c-a275-4ef668c8d0e8" />
 
 
+## Task 10: Launch Clones
+<img width="365" height="73" alt="image" src="https://github.com/user-attachments/assets/fdcad4de-71b3-4db4-9e91-826a6f83a0ca" />
+<img width="566" height="105" alt="image" src="https://github.com/user-attachments/assets/45190043-d67b-40fa-97d4-418f0479f99f" />
+<img width="563" height="82" alt="image" src="https://github.com/user-attachments/assets/6150da88-9ec9-4b3a-b32b-2d2c88cf58fe" />
 
+log into the clones and look at root filesystem
+<img width="475" height="233" alt="image" src="https://github.com/user-attachments/assets/96e12d7d-9e5b-4029-9d66-d3f076eb5eba" />
+
+
+## Task 11: Individualise each clone
+
+Regenerated a unique machine ID
+
+<img width="505" height="104" alt="image" src="https://github.com/user-attachments/assets/d50b5629-a03e-4a24-baca-946fc25cce7a" />
+
+ Regenerated unique SH host keys 
+
+<img width="540" height="139" alt="image" src="https://github.com/user-attachments/assets/e9a55fed-6b88-47f2-8ca1-700ecb5f075c" />
+
+Rebooted 
+
+<img width="396" height="368" alt="image" src="https://github.com/user-attachments/assets/280736d8-46d2-404c-8187-1ed5d9c961b9" />
+
+Confirmed the clones are distinct 
+
+Clone 1
+
+<img width="705" height="411" alt="image" src="https://github.com/user-attachments/assets/c3299d98-3eed-474e-ac25-aabddc4a622e" />
+
+Clone 2
+
+<img width="701" height="416" alt="image" src="https://github.com/user-attachments/assets/992ac693-fec3-4ee5-805b-f631b2a5e234" />
+
+
+## Task 12: Wrote a clone and launch script
 
