@@ -147,7 +147,48 @@ Clone 2
 
 ```bash
 
+#!/bin/bash
+
+NAME=$1
+MAC=$2
+
+VG="ubuntu-vg"
+
+lvcreate -s -L 1G -n $NAME /dev/$VG/lab2_1_vol
+
+cat > /etc/xen/$NAME.cfg << EOF
+name = "$NAME"
+memory = 512
+vcpus = 1
+
+bootloader = "/usr/lib/xen-4.11/bin/pygrub"
+
+disk = [ 'phy:/dev/$VG/$NAME,xvda,w' ]
+
+vif = [ 'mac=00:16:3e:00:00:$MAC,bridge=xenbr0' ]
+
+on_poweroff = 'destroy'
+on_reboot = 'restart'
+on_crash = 'restart'
+EOF
+
+xl create /etc/xen/$NAME.cfg
+
 ```
-<img width="736" height="438" alt="image" src="https://github.com/user-attachments/assets/46f92567-d9a6-4f15-868b-f9632106479d" />
 <img width="750" height="464" alt="image" src="https://github.com/user-attachments/assets/53c5cb61-218d-4a8d-979c-b1da4bcb400e" />
+
+Ran the script on trio1
+
+<img width="736" height="438" alt="image" src="https://github.com/user-attachments/assets/46f92567-d9a6-4f15-868b-f9632106479d" />
+
+Ran the script on bytetrio
+
+<img width="587" height="157" alt="image" src="https://github.com/user-attachments/assets/4be7b117-9914-4fb5-902c-05d93b475318" />
+
+
+Cleaned up the clones on trio1
+
+<img width="674" height="379" alt="image" src="https://github.com/user-attachments/assets/2025fe13-f6cf-4901-8b9c-b6b2ea26bd4c" />
+
+
 
