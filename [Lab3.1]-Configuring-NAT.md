@@ -64,3 +64,39 @@ Started the guest :  `sudo xl create -c /etc/xen/clone1.cfg`
 
 <img width="598" height="401" alt="image" src="https://github.com/user-attachments/assets/8f0e5731-e3ee-4aad-97b5-b21839941393" />`
 
+# Part 5 - Configure static networking inside the guest
+
+## Task 6: Set a static address in the guest
+
+<img width="296" height="245" alt="image" src="https://github.com/user-attachments/assets/400bea85-b71a-4a97-adaf-d6a3d591dcd2" />
+
+# Part 6 - Verify and test
+
+## Task 7: Prove the path works, layer by layer
+
+on trio1
+
+<img width="478" height="414" alt="image" src="https://github.com/user-attachments/assets/61e76d57-3185-4d40-9281-4303e1240812" />
+
+After including OP DNS (10.50.1.80)
+
+<img width="640" height="182" alt="image" src="https://github.com/user-attachments/assets/688fcf22-61bf-471c-af37-35f5aa618d25" />
+
+
+on bytetrio
+
+<img width="454" height="421" alt="image" src="https://github.com/user-attachments/assets/383c51f8-bd1e-48cd-96b0-284d5d7f117f" />
+
+
+# Part 7 – Restore bridged networking
+
+## Task 8: Revert the changes
+
+On trio1
+
+<img width="571" height="175" alt="image" src="https://github.com/user-attachments/assets/55a1c5f2-edfd-4089-9036-699745b83d7a" />
+
+On bytetrio
+
+<img width="570" height="175" alt="image" src="https://github.com/user-attachments/assets/da7369a7-39e5-4f51-978e-174e54cd79a9" />
+
