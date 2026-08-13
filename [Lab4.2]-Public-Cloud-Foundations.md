@@ -114,3 +114,7 @@ Created a scoped security group
 <img width="471" height="63" alt="image" src="https://github.com/user-attachments/assets/ea66684d-c99a-4022-9074-bde287a4a90b" />
 
 ## Step 14: Connect over SSH
+
+## Step 15: Tear everything down
+
+<img width="529" height="220" alt="image" src="https://github.com/user-attachments/assets/6dbfdbae-9cc3-403c-940c-99bfa3976bc5" />
