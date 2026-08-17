@@ -125,3 +125,128 @@ checked it was still running
 shut down my guest1
 
 <img width="347" height="44" alt="image" src="https://github.com/user-attachments/assets/34f6ac18-1170-4c84-a2f1-e5b0d40ab44f" />
+
+Part C – Automation: a guest-provisioning script
+
+amde the script in the home directory 
+
+<img width="295" height="69" alt="image" src="https://github.com/user-attachments/assets/6c1b6a8b-d157-4f72-8cf6-aab52fe0f9e0" />
+
+ copied it and made it executable 
+<img width="672" height="63" alt="image" src="https://github.com/user-attachments/assets/40e59c6a-2cc0-4f0d-a2ac-7709ebb5edaf" />
+
+
+from all the steps i did in part b
+
+<img width="961" height="1000" alt="image" src="https://github.com/user-attachments/assets/b0c06ae0-362d-498c-b1a1-0872857b387f" />
+ 
+```bash
+#!/usr/bin/env bash
+#
+# provision.sh — automated Xen guest provisioning
+# Usage: ./provision.sh <guest-name>
+#
+set -euo pipefail
+
+
+
+# --- input handling ---
+if [ $# -ne 1 ]; then
+    echo "Usage: $0 <guest-name>"
+    exit 1
+fi
+
+
+
+NAME="$1"
+BASE_IMAGE="/var/lib/xen/images/jammy-base.qcow2"
+DISK="/var/lib/xen/images/${NAME}.qcow2"
+SEED="/var/lib/xen/images/${NAME}-seed.img"
+CFG="/etc/xen/${NAME}.cfg"
+
+
+
+# --- refuse to clobber an existing guest ---
+if sudo xl list | awk '{print $1}' | grep -qx "$NAME"; then
+    echo "Error: '$NAME' is already running." >&2
+    exit 1
+fi
+if [ -f "$CFG" ] || [ -f "$DISK" ]; then
+    echo "Error: config or disk for '$NAME' already exists." >&2
+    exit 1
+fi
+
+
+
+# --- create storage from the base image ---
+echo "Creating disk for $NAME..."
+sudo cp "$BASE_IMAGE" "$DISK"
+sudo qemu-img resize "$DISK" 10G
+
+
+
+# --- unique MAC in Xen's locally-administered range ---
+MAC="00:16:3e:$(printf '%02x:%02x:%02x' $((RANDOM%256)) $((RANDOM%256)) $((RANDOM%256)))"
+
+
+
+# --- build cloud-init seed from a template ---
+echo "Building cloud-init seed for $NAME..."
+cat > /tmp/user-data << EOF
+#cloud-config
+growpart:
+  mode: auto
+  devices: ['/']
+resize_rootfs: true
+hostname: ${NAME}
+users:
+  - name: hazel
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    lock_passwd: false
+    plain_text_passwd: 'changeme123'
+chpasswd:
+  expire: false
+EOF
+cat > /tmp/meta-data << EOF
+instance-id: ${NAME}
+local-hostname: ${NAME}
+EOF
+cloud-localds "$SEED" /tmp/user-data /tmp/meta-data
+rm -f /tmp/user-data /tmp/meta-data
+
+
+
+# --- template the guest config ---
+echo "Writing config to $CFG..."
+sudo tee "$CFG" > /dev/null << EOF
+name = '${NAME}'
+builder = 'hvm'
+memory = 1024
+vcpus = 1
+disk = [ 'file:${DISK},xvda,w,format=qcow2', 'file:${SEED},xvdb:cdrom,r' ]
+vif = [ 'mac=${MAC},bridge=xenbr0' ]
+boot = 'c'
+serial = 'pty'
+console = 'hvc0'
+
+
+on_reboot = 'restart'
+EOF
+
+
+
+# --- start the guest and report success/failure ---
+if sudo xl create "$CFG" && sudo xl list | awk '{print $1}' | grep -qx "$NAME"; then
+    echo "SUCCESS: '$NAME' is running. Connect with: sudo xl console $NAME"
+else
+    echo "FAILURE: '$NAME' did not start. Cleaning up..." >&2
+    sudo rm -f "$DISK" "$SEED" "$CFG"
+    exit 1
+fi
+```
+
+executed teh script 
+
+<img width="501" height="136" alt="image" src="https://github.com/user-attachments/assets/94c395cb-003e-40a5-8a17-e26ff1ab4542" />
+
