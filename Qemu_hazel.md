@@ -106,6 +106,9 @@ when running the create command, no outpuit was returned due to wrong disk formt
 
 <img width="800" height="189" alt="image" src="https://github.com/user-attachments/assets/792e499e-e661-4f40-9b7c-e9a55e8dd8c4" />
 
+Then cahnged it to this 
+
+<img width="468" height="69" alt="image" src="https://github.com/user-attachments/assets/d93a1ad0-f735-4443-9bcb-1bc98815dccc" />
 
 <img width="519" height="480" alt="image" src="https://github.com/user-attachments/assets/caa9d433-a979-4efa-b505-330fb5557605" />
 
