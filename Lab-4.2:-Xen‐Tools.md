@@ -113,3 +113,4 @@ apt list --upgradable
 
 ## Task 13: Delete a guest image
 
+<img width="939" height="900" alt="image" src="https://github.com/user-attachments/assets/6f606e7f-3afd-477b-85d1-2ff5acec1f1f" />
