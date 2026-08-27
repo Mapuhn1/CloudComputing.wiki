@@ -145,7 +145,54 @@ Ran the script and saw the instances that were created
 
 ## Task 21: Search for one specific server by name
 
-<img width="671" height="232" alt="image" src="https://github.com/user-attachments/assets/df49e2b7-28bc-4c2b-a76d-1e3fc26bebd4" />
+```bash
+import openstack
+
+conn = openstack.connect(cloud='catalystcloud') # match the name from your clouds.yaml
+target_server_name = "hazel-server"
+
+for server in conn.compute.servers():
+    if server.name == target_server_name:
+       print(server)
+       break
+else:
+   print(f"Server '{target_server_name}' not found.")
+```
+
+The script updated
+
+<img width="673" height="216" alt="image" src="https://github.com/user-attachments/assets/2b3f84b4-da25-4d4a-8b94-180f1e0a1af6" />
+
+Ran the script 
+
+<img width="1174" height="205" alt="image" src="https://github.com/user-attachments/assets/e70fcd85-752e-44bd-aa38-f5069e047d4d" />
 
 
+## Task 22: Find your server and read its addresses
 
+```bash
+  GNU nano 4.8                                                                   connect.py
+import openstack
+
+conn = openstack.connect(cloud='catalystcloud')
+server = conn.compute.find_server('hazel-server')
+
+if server:
+   full = conn.compute.get_server(server.id) # fetch full record
+   print(full.name, full.status)
+   print(full.addresses)
+else:
+   print("No matching server found.")
+
+```
+Script updated
+
+<img width="695" height="231" alt="image" src="https://github.com/user-attachments/assets/82d84b30-7183-4fe0-84a4-c8afe5df453e" />
+
+Ran the script 
+
+<img width="1184" height="96" alt="image" src="https://github.com/user-attachments/assets/a7550d4d-0fcb-405b-afca-63d6afc5255e" />
+
+## Task 23: Delete the CLI-created resources, in dependency order
+
+<img width="645" height="138" alt="image" src="https://github.com/user-attachments/assets/da658838-f447-4e9f-bb2e-1a6bdcefa621" />
