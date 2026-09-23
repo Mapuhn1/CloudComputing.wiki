@@ -1,10 +1,19 @@
-## Overview
-
-Manages OpenStack resources (network, router, floating IP, three servers) via the OpenStack Python SDK. Five operations: create, run, stop, destroy, status.
-
 ## Connection Setup
 
 Reads credentials from environment variables instead of hardcoding them:
+
+Example env:
+```python
+$env:OS_AUTH_URL = "https://api.nz-por-1.catalystcloud.io:5000"
+$env:OS_PROJECT_ID = ""
+$env:OS_PROJECT_NAME = ""
+$env:OS_USER_DOMAIN_NAME = "Default"
+$env:OS_USERNAME = ""
+$env:OS_REGION_NAME = "nz-por-1"
+$env:OS_IDENTITY_API_VERSION = "3"
+$env:OS_INTERFACE = "public"
+$env:OS_PASSWORD = ""
+```
 
 ```python
 def get_connection():
@@ -105,17 +114,14 @@ Each operation was tested from a live PowerShell session against the Catalyst Cl
 
 5. `status` run, confirmed correct state and IP reporting for all three servers
 
-   *[screenshot]*
+   
+<img width="413" height="67" alt="image" src="https://github.com/user-attachments/assets/41d925e3-b348-4f14-b623-12a838841a35" />
+
 
 6. `destroy` run, confirmed all resources removed via `openstack network list` / `router list` / `server list`, run again to confirm idempotency (no errors on missing resources)
 
-   *[screenshot]*
+   
 
-**Issues hit along the way:**
-- Network quota exceeded, cleared leftover resources from earlier partial runs
-- A router from a failed early run had no gateway/interface, since create() skips routers that already exist by name. Fixed by deleting it and letting create() rebuild it properly.
-- Floating IP association failed until the router was fixed
 
 ## Monitoring
 
-*To be completed*
