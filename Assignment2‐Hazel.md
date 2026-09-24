@@ -42,7 +42,7 @@ if not network:
     )
 ```
 
-**Note:** floating IP attachment originally used `conn.compute.add_floating_ip_to_server()`, which needs a deprecated Nova API extension not supported on Catalyst Cloud. Switched to binding the floating IP directly to the server's Neutron port:
+Floating IP
 
 ```python
 floating_ip = conn.network.create_ip(floating_network_id=public_net.id)
@@ -92,7 +92,7 @@ Each operation was tested from a live PowerShell session against the Catalyst Cl
 
 1. `create` run once, verified independently with `openstack network show`, `openstack router show`, `openstack server list`, `openstack floating ip list`
 
-   *[screenshot]*
+  
 
 2. `create` run a second time immediately, confirmed every resource reported "already exists, skipping" with nothing recreated
 
@@ -101,16 +101,22 @@ Each operation was tested from a live PowerShell session against the Catalyst Cl
 3. `stop` run, confirmed all three servers showed SHUTOFF via `openstack server list`, run again to confirm idempotency
 
    <img width="424" height="70" alt="image" src="https://github.com/user-attachments/assets/a1bffcf8-36a8-4086-a1eb-600c229a7ec9" />
+-
 
    <img width="596" height="259" alt="image" src="https://github.com/user-attachments/assets/e44405f3-f773-4a8c-b07e-35b967ed0df8" />
 
-4. `run` run, confirmed ACTIVE status, run again to confirm idempotency
+
+4. `run` run, confirmed ACTIVE status
 
    <img width="413" height="65" alt="image" src="https://github.com/user-attachments/assets/ca6ba984-b1cb-437b-ac4d-afba077731d5" />
 
+Confirmed it on the terminal
+
    <img width="422" height="168" alt="image" src="https://github.com/user-attachments/assets/d8788224-fccb-468b-9ae0-a4eca8b6ab24" />
 
-   <img width="416" height="68" alt="image" src="https://github.com/user-attachments/assets/7d29e3c5-3e09-401a-964d-0fceb61e6aae" />
+Confirmed it on the website too
+
+   <img width="480" height="306" alt="image" src="https://github.com/user-attachments/assets/0d405344-e4c3-47d1-b3b3-1e01190c4eae" />
 
 5. `status` run, confirmed correct state and IP reporting for all three servers
 
