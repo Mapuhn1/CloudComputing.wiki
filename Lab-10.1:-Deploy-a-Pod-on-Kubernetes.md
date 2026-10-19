@@ -1,0 +1,1 @@
+## Task 2: Write a Terraform configuration for one instance
