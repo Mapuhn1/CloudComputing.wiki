@@ -1,3 +1,10 @@
+## Task 1
+
+`sudo nano ~/.aws/credentials`
+
+<img width="618" height="118" alt="image" src="https://github.com/user-attachments/assets/7481d95e-574f-4c45-804b-3c2c2a738aef" />
+
+
 ## Task 2: Create the key pair and apply the Terraform configuration
 
 ```bash
