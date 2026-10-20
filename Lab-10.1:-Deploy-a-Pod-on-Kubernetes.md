@@ -170,6 +170,34 @@ microk8s kubectl get svc python-app-service
 
 ## Task 16: Access the app from outside
 
+<img width="245" height="59" alt="image" src="https://github.com/user-attachments/assets/e28c2671-17dd-4c49-b38e-04241c0bd236" />
+
+## Task 17: Scale the deployment
+
+```bash
+microk8s kubectl scale deployment python-app --replicas=3
+microk8s kubectl get pods
+```
+
+<img width="464" height="83" alt="image" src="https://github.com/user-attachments/assets/fddbe65e-dc17-435a-b679-d07d434bf77e" />
+
+## Task 18: Remove the Kubernetes resources
+
+```bash
+microk8s kubectl delete -f service.yml
+microk8s kubectl delete -f deployment.yml
+microk8s disable registry
+```
+
+## Task 19: Destroy the AWS node
+
+```bash
+cd ~/terraform-k8s
+terraform destroy
+```
+
+<img width="470" height="140" alt="image" src="https://github.com/user-attachments/assets/c1272906-9d6c-4c4b-ae52-6f7780dc3452" />
+
 
 
 
