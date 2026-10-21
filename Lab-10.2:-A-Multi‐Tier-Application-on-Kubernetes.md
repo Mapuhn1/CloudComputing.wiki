@@ -55,4 +55,13 @@ microk8s enable registry
 microk8s status --wait-ready
 ```
 
+## Task 6: Create the build context
+
+```bash
+mkdir -p ~/k8s-app/deployment ~/k8s-app/templates
+cd ~/k8s-app
+```
+
+
+
 
